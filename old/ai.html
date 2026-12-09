@@ -1,0 +1,64 @@
+<html lang="cs">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="shortcut icon" href="img/franatrtur-transparent.png">
+	<title>F. Čech - Dotazy</title>
+	<link rel="stylesheet" href="css/main.css">
+	<link rel="stylesheet" href="css/ai.css">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+<body>
+
+	<header class="row">
+		<div id="nav" class="row">
+			<a href="index.html" id="imglink">
+				<img src="img/franatrtur.png">
+			</a>
+			<div class="bullet">•</div>
+			<a onclick="goto(this)" --data-href="projekty.html">Projekty</a>
+			<div class="bullet">•</div>
+			<a onclick="goto(this)" --data-href="kontakt.html">Kontakt</a>
+			<div class="bullet">•</div>
+			<a onclick="goto(this)" --data-href="skills.html">Skills</a>
+			<div class="bullet">•</div>
+			<a onclick="goto(this)" --data-href="ai.html" class="current">Více</a>
+		</div>
+	</header>
+
+
+	<div id="content" class="col">
+		<h1>
+			Zeptejme se na Frantu experta: <div class="row"><img src="img/google-gemini-icon.webp"> <span>Gemini</span></div>
+		</h1>
+
+		<div id="response-container" class="col">
+			<div id="response"></div>
+		</div>
+		<div id="chat" class="row">
+			<input id="prompt" type="text" placeholder="[TAB] Umí Franta programovat?" autocomplete="off"/>
+			<button id="send">
+				<img src="img/send.svg">
+			</button>
+		</div>
+
+	</div>
+
+	<a target="_blank" href="https://www.youtube.com/watch?v=qdHipyZgOTY" id="swiss">
+		Styl: Swiss webdesign
+	</a>
+	
+
+	<script src="js/main.js"></script>
+	<script src="js/uluru.js"></script>
+	<script src="js/googleai.js"></script>
+	<script src="js/typewriter.js"></script>
+	<script src="js/ai.js"></script>
+</body>
+</html>

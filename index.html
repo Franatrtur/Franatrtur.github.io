@@ -1,58 +1,132 @@
-<html lang="cs">
+<!DOCTYPE html>
+<html lang="en" data-site-root="./">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="shortcut icon" href="img/franatrtur-transparent.png">
-	<title>F. Čech - Portfolio</title>
-	<link rel="stylesheet" href="css/main.css">
-	<link rel="stylesheet" href="css/index.css">
-
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Franta Čech</title>
+  <meta name="description" content="I study CyberSecurity in Brno, Czechia, and currently research XAI in France. Research, writeups, and other ideas.">
+  <link rel="canonical" href="https://franatrtur.github.io/">
+  <meta property="og:title" content="Franta Čech">
+  <meta property="og:description" content="I study CyberSecurity in Brno, Czechia, and currently research XAI in France. Research, writeups, and other ideas.">
+  <meta property="og:url" content="https://franatrtur.github.io/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Franta Čech" href="rss.xml">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('fc-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .home-shell #view-posts[hidden],
+      .home-shell #view-contact[hidden] {
+        display: block !important;
+        margin-top: 2.25rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--rule);
+      }
+      #theme-toggle, .hotspot, .sentence-tag { display: none !important; }
+    </style>
+  </noscript>
 </head>
 <body>
+  <!-- AWCY? -->
+  <div class="layout" id="layout">
+    <main class="left-pane">
+      <!-- Home / [posts] / [contact] -->
+      <div class="home-shell" id="home-shell">
+        <header class="identity">
+          <h1 class="name"><a href="./" id="home-reset" class="brand-morph">Franta Čech</a></h1>
 
-	<header class="row">
-		<div id="nav" class="row">
-			<a href="#" id="imglink">
-				<img src="img/franatrtur.png">
-			</a>
-			<div class="bullet">•</div>
-			<a onclick="goto(this)" --data-href="projekty.html">Projekty</a>
-			<div class="bullet">•</div>
-			<a onclick="goto(this)" --data-href="kontakt.html">Kontakt</a>
-			<div class="bullet">•</div>
-			<a onclick="goto(this)" --data-href="skills.html">Skills</a>
-			<div class="bullet">•</div>
-			<a onclick="goto(this)" --data-href="ai.html">Více</a>
-		</div>
-	</header>
+          <nav class="links" aria-label="Primary sections">
+            <a href="#view-posts" data-tab="posts" data-vt="nav-posts">[posts]</a>
+            <a href="#view-contact" data-tab="contact" data-vt="nav-contact">[contact]</a>
+          </nav>
+        </header>
 
+        <section class="stage-area">
+          <div class="view" id="view-home">
+            <p class="intro">
+              I study CyberSecurity in Brno, Czechia, but currently research XAI in France.
+              I keep research, writeups and other ideas here<span id="latest-note-clause"> — most recently I wrote about
+              <a href="posts/hello-world/" id="latest-note-link" class="inline-latest">making this website</a></span>.
+            </p>
+          </div>
 
-	<div id="content" class="row">
+          <div class="view" id="view-posts" hidden>
+            <p class="filter-sentence">
+              I write about
+              <button type="button" class="sentence-tag" data-tag="security" aria-pressed="false">#security</button>,
+              sometimes
+              <button type="button" class="sentence-tag" data-tag="ai" aria-pressed="false">#ai</button>,
+              and
+              <button type="button" class="sentence-tag" data-tag="life" aria-pressed="false">#life</button>.
+            </p>
 
-		<img src="img/me3cropped2.jpeg"/>
+            <ul class="post-list" id="post-list"><li><span class="post-date">2026·12</span><a href="posts/hello-world/" data-open-note="hello-world">Making this website</a><span class="post-read">2m</span></li></ul>
+          </div>
 
-		<div class="col">
-			<h1>Jsem František Artur Čech</h1>
-			<h2>...a tato stránka není zdaleka jediný <a href="projekty.html">projekt</a>, který jsem naprogramoval</h2>
-			<div id="buttons" class="col">
-				<a class="button" href="kontakt.html"> @ Kontakt</a>
-				<a class="button" href="ai.html"> + Zjistit více</a>
-			</div>
-		</div>
+          <div class="view" id="view-contact" hidden>
+            <dl class="contact-grid">
+              <div><dt>mail</dt><dd><a href="mailto:fr.cech@proton.me">fr.cech@proton.me</a></dd></div>
+              <div><dt>cv</dt><dd><a href="cech-frantisek-cv-en.pdf" target="_blank" rel="noopener">cech-frantisek-cv-en.pdf</a></dd></div>
+              <div><dt>github</dt><dd><a href="https://github.com/Franatrtur" target="_blank" rel="noopener noreferrer">github.com/Franatrtur</a></dd></div>
+              <div><dt>linkedin</dt><dd><a href="https://linkedin.com/in/frcech" target="_blank" rel="noopener noreferrer">in/frcech</a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
 
+      <!-- Centered Post Stage -->
+      <div class="mix-post-shell" id="post-shell" hidden>
+        <div class="mix-stage">
+          <aside class="left-toc" id="article-toc" aria-label="Contents"></aside>
 
-	</div>
+          <div class="mix-center">
+            <header class="standalone-bar">
+              <a href="./" class="brand-crumb brand-morph" id="post-home-link">Franta Čech</a>
+              <nav class="standalone-nav" aria-label="Article navigation">
+                <a href="#view-posts" class="nav-btn" id="post-back-posts" data-vt="nav-posts">[← posts]</a>
+                <a href="#view-contact" class="nav-btn" id="post-go-contact" data-vt="nav-contact">[contact]</a>
+              </nav>
+            </header>
 
-	<a target="_blank"  href="https://www.youtube.com/watch?v=qdHipyZgOTY" id="swiss">
-		Styl: Swiss webdesign
-	</a>
+            <article class="standalone-article" id="standalone-article"></article>
+          </div>
+        </div>
+      </div>
 
-	<script src="js/main.js"></script>
+      <footer class="corner-meta">
+        <button type="button" id="theme-toggle" class="icon-toggle" data-toggle-theme aria-label="Toggle color theme" title="Toggle light / dark">
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.22 4.22l1.55 1.55M18.23 18.23l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.22 19.78l1.55-1.55M18.23 5.77l1.55-1.55"/>
+          </svg>
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+        <a href="rss.xml">[rss]</a>
+        <span class="coords">lannion · 48°44'n</span>
+      </footer>
+    </main>
+
+    <figure class="collage" id="main-collage">
+      <div class="hearth-glow" aria-hidden="true"></div>
+      <img src="me-transparent.png" alt="" width="3020" height="2520" decoding="async" fetchpriority="high">
+      <button type="button" class="hotspot hotspot-moon" data-toggle-theme tabindex="-1" aria-hidden="true"></button>
+      <button type="button" class="hotspot hotspot-fire" data-toggle-theme tabindex="-1" aria-hidden="true"></button>
+    </figure>
+  </div>
+
+  <script src="vault/vault-data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 · Franta Čech</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      if (window.location.protocol !== 'file:' && !/\/404\.html?$/i.test(window.location.pathname)) {
+        var base = document.createElement('base');
+        base.href = '/';
+        document.head.appendChild(base);
+      }
+      var saved = localStorage.getItem('fc-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #f6f5f4;
+      --ink: #1b1a18;
+      --ink-muted: #59554f;
+      --ink-faint: #7a746c;
+      --accent: #9e4b2e;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    html[data-theme="dark"] {
+      --bg: #181715;
+      --ink: #eeebe5;
+      --ink-muted: #a6a096;
+      --ink-faint: #888278;
+      --accent: #df8050;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      overflow-x: clip;
+    }
+    .sky-sliver {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+    .sky-sliver img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: none;
+      margin-top: clamp(-0.75rem, -0.55vw, -0.35rem);
+    }
+    @media (max-width: 60rem) {
+      .sky-sliver img {
+        width: 64rem;
+        margin-left: calc(50% - 33.8rem);
+        margin-top: -0.35rem;
+      }
+    }
+    .not-found {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.5rem 3rem;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    .not-found-art {
+      display: block;
+      width: clamp(12.5rem, 17vw, 15.25rem);
+      height: auto;
+      margin: 0 0 1.25rem;
+      user-select: none;
+    }
+    .not-found-label {
+      margin: 0 0 0.7rem;
+      font-family: var(--font-mono);
+      font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+      letter-spacing: 0.01em;
+      color: var(--ink-muted);
+    }
+    .not-found-home {
+      font-family: var(--font-mono);
+      font-size: clamp(1.05rem, 1.35vw, 1.18rem);
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+    .not-found-home:hover,
+    .not-found-home:focus-visible {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-sliver" aria-hidden="true">
+    <img src="sky.png" alt="" width="3838" height="588" decoding="async">
+  </div>
+
+  <main class="not-found">
+    <img class="not-found-art" src="404.png" alt="404" width="1400" height="800" decoding="async">
+    <p class="not-found-label">not found</p>
+    <a class="not-found-home" id="not-found-home" href="index.html">[← home]</a>
+  </main>
+
+  <script>
+    (function () {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var homeLink = document.getElementById('not-found-home');
+        if (homeLink) {
+          homeLink.setAttribute('href', /\/404\.html?$/i.test(window.location.pathname) ? './' : '/');
+        }
+      }
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', function (e) {
+          if (!localStorage.getItem('fc-theme')) {
+            document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

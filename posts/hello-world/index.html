@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-site-root="../../" data-initial-post="hello-world">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Making this website · Franta Čech</title>
+  <meta name="description" content="Ahoj! (Hello!)">
+  <link rel="canonical" href="https://franatrtur.github.io/posts/hello-world/">
+  <meta property="og:title" content="Making this website · Franta Čech">
+  <meta property="og:description" content="Ahoj! (Hello!)">
+  <meta property="og:url" content="https://franatrtur.github.io/posts/hello-world/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Franta Čech" href="../../rss.xml">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('fc-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+  <noscript>
+    <style>
+      .home-shell #view-posts[hidden],
+      .home-shell #view-contact[hidden] {
+        display: block !important;
+        margin-top: 2.25rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--rule);
+      }
+      #theme-toggle, .hotspot, .sentence-tag { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <!-- AWCY? -->
+  <div class="layout in-post" id="layout">
+    <main class="left-pane">
+      <div class="home-shell" id="home-shell" hidden>
+        <header class="identity">
+          <h1 class="name"><a href="../../" id="home-reset" class="brand-morph">Franta Čech</a></h1>
+
+          <nav class="links" aria-label="Primary sections">
+            <a href="../../#view-posts" data-tab="posts" data-vt="nav-posts">[posts]</a>
+            <a href="../../#view-contact" data-tab="contact" data-vt="nav-contact">[contact]</a>
+          </nav>
+        </header>
+
+        <section class="stage-area">
+          <div class="view" id="view-home">
+            <p class="intro">
+              I study CyberSecurity in Brno, Czechia, but currently research XAI in France.
+              I keep research, writeups and other ideas here<span id="latest-note-clause"> — most recently I wrote about
+              <a href="../../posts/hello-world/" id="latest-note-link" class="inline-latest">making this website</a></span>.
+            </p>
+          </div>
+
+          <div class="view" id="view-posts" hidden>
+            <p class="filter-sentence">
+              I write about
+              <button type="button" class="sentence-tag" data-tag="security" aria-pressed="false">#security</button>,
+              sometimes
+              <button type="button" class="sentence-tag" data-tag="ai" aria-pressed="false">#ai</button>,
+              and
+              <button type="button" class="sentence-tag" data-tag="life" aria-pressed="false">#life</button>.
+            </p>
+
+            <ul class="post-list" id="post-list"><li><span class="post-date">2026·12</span><a href="../../posts/hello-world/" data-open-note="hello-world">Making this website</a><span class="post-read">2m</span></li></ul>
+          </div>
+
+          <div class="view" id="view-contact" hidden>
+            <dl class="contact-grid">
+              <div><dt>mail</dt><dd><a href="mailto:fr.cech@proton.me">fr.cech@proton.me</a></dd></div>
+              <div><dt>cv</dt><dd><a href="../../cech-frantisek-cv-en.pdf" target="_blank" rel="noopener">cech-frantisek-cv-en.pdf</a></dd></div>
+              <div><dt>github</dt><dd><a href="https://github.com/Franatrtur" target="_blank" rel="noopener noreferrer">github.com/Franatrtur</a></dd></div>
+              <div><dt>linkedin</dt><dd><a href="https://linkedin.com/in/frcech" target="_blank" rel="noopener noreferrer">in/frcech</a></dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <div class="mix-post-shell" id="post-shell">
+        <div class="mix-stage">
+          <aside class="left-toc" id="article-toc" aria-label="Contents"><div class="toc-sticky"><div class="toc-label">contents</div><ul><li><a href="#sec-the-content" data-toc-jump="sec-the-content">the content</a></li><li><a href="#sec-the-style" data-toc-jump="sec-the-style">the style</a></li><li><a href="#sec-inspirations" data-toc-jump="sec-inspirations">inspirations</a></li></ul></div></aside>
+
+          <div class="mix-center">
+            <header class="standalone-bar">
+              <a href="../../" class="brand-crumb brand-morph" id="post-home-link">Franta Čech</a>
+              <nav class="standalone-nav" aria-label="Article navigation">
+                <a href="../../#view-posts" class="nav-btn" id="post-back-posts" data-vt="nav-posts">[← posts]</a>
+                <a href="../../#view-contact" class="nav-btn" id="post-go-contact" data-vt="nav-contact">[contact]</a>
+              </nav>
+            </header>
+
+            <article class="standalone-article" id="standalone-article">
+              <header class="article-head">
+                <h1>Making this website</h1>
+                <div class="post-meta">december 2026 &nbsp;·&nbsp; 2 minutes read</div>
+              </header>
+              
+              <div class="post-body"><p><code>Ahoj!</code> (Hello!)</p>
+<p>That&#x27;s what I had my first program print out while trying out stuff on mom&#x27;s computer, and it&#x27;s hard to believe it&#x27;s been years. I made this website to have a consistent place I can dump thoughts and then have an easy way to share them.</p>
+<h2 id="sec-the-content">The content</h2>
+<p>Publishing stuff I will fight two urges:</p>
+<ul class="post-ul"><li>my urge to put as much as possible on here in my search for an internship.</li><li>my urge to make stupid witty jokes.</li></ul>
+<p>Just readable, straight to the point stuff written using my brain. Expect anything from LLM internals research or cybersecurity writeups to philoshophy takes.</p>
+<h2 id="sec-the-style">The style</h2>
+<p>I built it from scratch around a piece of art I wanted to represent me or my outlook on life. I ended up creating a collage that does just that, making an ad-hoc collage maker<sup class="fn-ref" id="fnref-1"><a href="#fn-1" data-fn-jump="1">1</a></sup> because I didn&#x27;t feel like learning photoshop.</p>
+<h2 id="sec-inspirations">Inspirations</h2>
+<p>Here are some things that inspired this website&#x27;s creation and its looks:</p>
+<ul class="post-ul"><li><a href="https://www.youtube.com/watch?v=7fd4KsV0KJw" class="ext-link" target="_blank" rel="noopener noreferrer">Woormwood on youtube</a></li><li><a href="https://mll.sh/" class="ext-link" target="_blank" rel="noopener noreferrer">mll.sh</a></li><li><a href="https://matmul.net/" class="ext-link" target="_blank" rel="noopener noreferrer">matmul.net</a></li><li>The city of Lannion in Brittany and the ocean around here</li><li><a href="https://peterbloem.nl/blog/fix-ai-data" class="ext-link" target="_blank" rel="noopener noreferrer">Post: Can we fix AI?</a></li><li>The <a href="https://www.blueskyworldwoodcraft.org/all-news/banat-romania-camp-for-the-children-of-the-czech-fellow-countrymen/" class="ext-link" target="_blank" rel="noopener noreferrer">Woodcraft</a> League&#x27;s mission and message</li><li><a href="https://darioamodei.com/" class="ext-link" target="_blank" rel="noopener noreferrer">darioamodei.com</a></li></ul>
+<p>Anti-inspirations / What I want to avoid looking like:</p>
+<ul class="post-ul"><li><a href="https://www.google.com/search?q=cybersecurity+portfolio+site%3A*.github.io" class="ext-link" target="_blank" rel="noopener noreferrer">This</a></li></ul>
+<p>I already had a website I made in 2024 by hand, all manually typed code. Believe it or not I had memorized almost every CSS rule back when I was in high-school (and my time spent in VSCode was just for fun). However, it was too tryhard, too manual, exposed an api key<sup class="fn-ref" id="fnref-2"><a href="#fn-2" data-fn-jump="2">2</a></sup>, in Czech language only, and no nice way of making posts or publishing research, so I archived to <a href="https://franatrtur.github.io/old/" class="ext-link" target="_blank" rel="noopener noreferrer">here</a>.</p>
+<p>I am still considering going full lowercase like some others are just to prove how I am not AI slopping this stuff out, but that&#x27;s obvious already from the lack of emdashes :).</p>
+<p>See you around!</p></div>
+              <section class="end-footnotes" aria-label="Footnotes"><ol><li id="fn-1">Available at <a href="https://franatrtur.github.io/collage-maker" class="ext-link" target="_blank" rel="noopener noreferrer">https://franatrtur.github.io/collage-maker</a> if you want to create your own collages in browser. <a href="#fnref-1" class="fn-back" data-fn-back="1" aria-label="Back to reference 1">↩</a></li><li id="fn-2">Yup. That&#x27;s how you can tell I wrote it before going to study cybersecurity. <a href="#fnref-2" class="fn-back" data-fn-back="2" aria-label="Back to reference 2">↩</a></li></ol></section>
+              <div class="bottom-meta-row">
+                <div class="bottom-tags"><button type="button" class="bottom-tag" data-jump-tag="life">#life</button></div>
+                <a class="raw-link" href="../../posts/hello-world.md" target="_blank" rel="noopener">[raw]</a>
+              </div>
+              <p class="post-feedback">Questions or feedback? Reach out at <a href="mailto:fr.cech@proton.me">fr.cech@proton.me</a>.</p>
+              
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="corner-meta">
+        <button type="button" id="theme-toggle" class="icon-toggle" data-toggle-theme aria-label="Toggle color theme" title="Toggle light / dark">
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.22 4.22l1.55 1.55M18.23 18.23l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.22 19.78l1.55-1.55M18.23 5.77l1.55-1.55"/>
+          </svg>
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+        <a href="../../rss.xml">[rss]</a>
+        <span class="coords">lannion · 48°44'n</span>
+      </footer>
+    </main>
+
+    <figure class="collage" id="main-collage">
+      <div class="hearth-glow" aria-hidden="true"></div>
+      <img src="../../me-transparent.png" alt="" width="3020" height="2520" decoding="async" fetchpriority="high">
+      <button type="button" class="hotspot hotspot-moon" data-toggle-theme tabindex="-1" aria-hidden="true"></button>
+      <button type="button" class="hotspot hotspot-fire" data-toggle-theme tabindex="-1" aria-hidden="true"></button>
+    </figure>
+  </div>
+
+  <script src="../../vault/vault-data.js"></script>
+  <script src="../../app.js"></script>
+</body>
+</html>
