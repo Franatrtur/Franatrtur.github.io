@@ -121,8 +121,30 @@
     <figure class="collage" id="main-collage">
       <div class="hearth-glow" aria-hidden="true"></div>
       <img src="me-transparent.webp" alt="" width="3020" height="2520" decoding="async" fetchpriority="high">
+      <div class="collage-dither" aria-hidden="true"></div>
       <button type="button" class="hotspot hotspot-moon" data-toggle-theme tabindex="-1" aria-hidden="true"></button>
       <button type="button" class="hotspot hotspot-fire" data-toggle-theme tabindex="-1" aria-hidden="true"></button>
+      <script>
+        (function () {
+          var f = document.getElementById('main-collage');
+          var i = f && f.querySelector('img');
+          if (!i || i.complete) return;
+          f.classList.add('is-loading');
+          var done = false;
+          function reveal() {
+            if (done) return;
+            done = true;
+            f.classList.add('is-revealing');
+            setTimeout(function () { f.classList.add('is-dither-fading'); }, 110);
+            setTimeout(function () { f.classList.remove('is-loading', 'is-revealing', 'is-dither-fading'); }, 460);
+          }
+          i.addEventListener('load', function () {
+            if (i.decode) i.decode().then(reveal, reveal);
+            else reveal();
+          }, { once: true });
+          i.addEventListener('error', reveal, { once: true });
+        })();
+      </script>
     </figure>
   </div>
 

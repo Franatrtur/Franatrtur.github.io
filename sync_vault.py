@@ -1067,6 +1067,7 @@ def build_static_post_page(
         collage_block = """<figure class="collage" id="main-collage">
       <div class="hearth-glow" aria-hidden="true"></div>
       <img src="../../me-transparent.webp" alt="" width="3020" height="2520" decoding="async" fetchpriority="high">
+      <div class="collage-dither" aria-hidden="true"></div>
     </figure>"""
 
     return f"""<!DOCTYPE html>
