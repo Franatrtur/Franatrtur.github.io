@@ -220,6 +220,11 @@ html.vt-active .corner-meta {
   width: auto;
   max-width: none;
   pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.collage img.is-decoding {
+  opacity: 0;
 }
 
 .hearth-glow {

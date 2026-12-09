@@ -24,6 +24,18 @@
   var latestLink = document.getElementById('latest-note-link');
   var tagBtns = document.querySelectorAll('[data-tag]');
   var listEl = document.getElementById('post-list');
+  var collageImg = document.querySelector('#main-collage img');
+
+  if (collageImg && !collageImg.complete) {
+    collageImg.classList.add('is-decoding');
+    var revealCollage = function () { collageImg.classList.remove('is-decoding'); };
+    if (collageImg.decode) {
+      collageImg.decode().then(revealCollage, revealCollage);
+    } else {
+      collageImg.addEventListener('load', revealCollage, { once: true });
+      collageImg.addEventListener('error', revealCollage, { once: true });
+    }
+  }
 
   var activeTab = 'home';
   var activeTag = null;

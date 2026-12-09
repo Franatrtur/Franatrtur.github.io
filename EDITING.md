@@ -47,7 +47,7 @@ unlisted: false                     # set true to hide from [posts], Home, recom
 - **Tag filter sentence in `[posts]`**: Edit `<p class="filter-sentence">` inside `#view-posts` in [`index.html`](./index.html). Any `<button type="button" class="sentence-tag" data-tag="yourtag" aria-pressed="false">#yourtag</button>` automatically filters posts tagged `yourtag` and links up with `#yourtag` pills at the bottom of articles.
 - **`[contact]` links & CV**: Replace [`cech-frantisek-cv-en.pdf`](./cech-frantisek-cv-en.pdf) in the root folder (or update the filename/rows inside `<dl class="contact-grid">` in `#view-contact` of [`index.html`](./index.html)).
 - **Footer coordinates / RSS**: Edit `<footer class="corner-meta">` in [`index.html`](./index.html) (e.g. changing `prague · 50.08°n`).
-- **Right-hand hero collage**: Replace [`me-transparent.png`](./me-transparent.png) (update `width`/`height` on `#main-collage img` in [`index.html`](./index.html) if dimensions change; moon/campfire clickable theme hotspots are `.hotspot-moon` and `.hotspot-fire` in [`style.css`](./style.css)).
+- **Right-hand hero collage**: Replace [`me-transparent.webp`](./me-transparent.webp) (update `width`/`height` on `#main-collage img` in [`index.html`](./index.html) if dimensions change; moon/campfire clickable theme hotspots are `.hotspot-moon` and `.hotspot-fire` in [`style.css`](./style.css)).
 - **Global colors, fonts, & spacing**: Edit CSS variables at the top of [`style.css`](./style.css).
 - **Favicon & 404 page**: Edit [`favicon.svg`](./favicon.svg) or [`404.html`](./404.html) directly (no rebuild needed).
 

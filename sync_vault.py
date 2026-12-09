@@ -72,6 +72,22 @@ def read_image_dimensions(rel_path: str) -> tuple[int, int] | None:
             if len(hdr) == 24 and hdr[:8] == b"\x89PNG\r\n\x1a\n":
                 w, h = struct.unpack(">II", hdr[16:24])
                 return int(w), int(h)
+        elif ext == ".webp":
+            with open(abs_path, "rb") as f:
+                hdr = f.read(30)
+            if len(hdr) >= 30 and hdr[:4] == b"RIFF" and hdr[8:12] == b"WEBP":
+                chunk = hdr[12:16]
+                if chunk == b"VP8X":
+                    w = 1 + int.from_bytes(hdr[24:27], "little")
+                    h = 1 + int.from_bytes(hdr[27:30], "little")
+                    return w, h
+                if chunk == b"VP8L":
+                    bits = int.from_bytes(hdr[21:25], "little")
+                    return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+                if chunk == b"VP8 ":
+                    w = int.from_bytes(hdr[26:28], "little") & 0x3FFF
+                    h = int.from_bytes(hdr[28:30], "little") & 0x3FFF
+                    return w, h
         elif ext == ".svg":
             with open(abs_path, "r", encoding="utf-8") as f:
                 head = f.read(1024)
@@ -1050,7 +1066,7 @@ def build_static_post_page(
       </footer>"""
         collage_block = """<figure class="collage" id="main-collage">
       <div class="hearth-glow" aria-hidden="true"></div>
-      <img src="../../me-transparent.png" alt="" width="3020" height="2520" decoding="async" fetchpriority="high">
+      <img src="../../me-transparent.webp" alt="" width="3020" height="2520" decoding="async" fetchpriority="high">
     </figure>"""
 
     return f"""<!DOCTYPE html>
